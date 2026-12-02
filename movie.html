@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Détails d'un film : résumé, genre, acteurs et notes." />
+    <title>Détails du film – JNR-CINEMA</title>
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Aller au contenu principal</a>
+
+    <header class="site-header">
+      <a class="logo" href="/index.html"><span aria-hidden="true">🎬</span> JNR-CINEMA</a>
+      <nav aria-label="Navigation principale">
+        <ul class="nav-list">
+          <li><a href="/index.html">Accueil</a></li>
+          <li><a href="/search.html">Rechercher</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main" class="container">
+      <a class="back-link" href="/search.html"><span aria-hidden="true">←</span> Retour à la recherche</a>
+      <h1 id="movie-title">Chargement…</h1>
+      <p id="status" class="status" role="status"></p>
+      <article id="movie-details" class="movie-details" aria-labelledby="movie-title"></article>
+    </main>
+
+    <footer class="site-footer">
+      <p>Données fournies par l'API OMDb</p>
+    </footer>
+
+    <script type="module" src="/src/pages/movie.js"></script>
+  </body>
+</html>

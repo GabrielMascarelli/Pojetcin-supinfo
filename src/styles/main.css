@@ -1,0 +1,355 @@
+/* ===== Variables ===== */
+:root {
+  --color-bg: #121212;
+  --color-surface: #1e1e1e;
+  --color-border: #333;
+  --color-text: #f5f5f5;
+  --color-muted: #b3b3b3;
+  --color-accent: #f5c518;
+  --color-accent-text: #121212;
+  --radius: 8px;
+  --space: 1rem;
+  --max-width: 1200px;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ===== Base (mobile-first) ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.5;
+}
+
+main {
+  flex: 1;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--color-accent);
+}
+
+h1 {
+  margin: 0.5rem 0 1.5rem;
+  font-size: 1.75rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* ===== Accessibilité ===== */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: var(--space);
+  z-index: 10;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  background: var(--color-accent);
+  color: var(--color-accent-text);
+}
+
+.skip-link:focus {
+  top: var(--space);
+}
+
+/* ===== Mise en page ===== */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space);
+}
+
+.site-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: var(--space);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.logo {
+  color: var(--color-text);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nav-list {
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-list a {
+  padding: 0.25rem 0;
+  color: var(--color-text);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+.nav-list a:hover,
+.nav-list a[aria-current='page'] {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.site-footer {
+  padding: var(--space);
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  text-align: center;
+  border-top: 1px solid var(--color-border);
+}
+
+/* ===== Grille et cartes de films ===== */
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.movie-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  transition: transform 0.2s;
+}
+
+.movie-card:hover {
+  transform: translateY(-4px);
+}
+
+.movie-card__poster {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  background: var(--color-border);
+}
+
+.movie-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem;
+}
+
+.movie-card__title {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.movie-card__year,
+.movie-card__plot {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.movie-card__link {
+  margin-top: auto;
+  font-weight: 600;
+}
+
+/* ===== Boutons et messages ===== */
+.button {
+  display: block;
+  margin: 2rem auto 0;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--color-accent);
+  color: var(--color-accent-text);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.button:hover {
+  filter: brightness(1.1);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.button[hidden] {
+  display: none;
+}
+
+.status {
+  min-height: 1.5em;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+/* ===== Tablette ===== */
+@media (min-width: 640px) {
+  .movie-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ===== Desktop ===== */
+@media (min-width: 1024px) {
+  h1 {
+    font-size: 2.25rem;
+  }
+
+  .site-header {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: var(--space) 2rem;
+  }
+
+  .movie-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+/* ===== Préférences utilisateur ===== */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+/* ===== Barre de recherche ===== */
+.search-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.search-bar label {
+  font-weight: 600;
+}
+
+.search-bar input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 1rem;
+}
+
+.search-bar input:focus {
+  border-color: var(--color-accent);
+}
+
+.search-bar__hint {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+@media (min-width: 1024px) {
+  .search-bar {
+    max-width: 600px;
+  }
+}
+
+/* ===== Page détail d'un film ===== */
+.back-link {
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+
+.movie-details {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.movie-details__poster {
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.movie-details__facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.5rem 1rem;
+  margin: 0;
+}
+
+.movie-details__facts dt {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.movie-details__facts dd {
+  margin: 0;
+}
+
+.movie-details h2 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+.movie-details__plot {
+  margin: 0;
+}
+
+.movie-details__ratings {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .movie-details {
+    grid-template-columns: 300px 1fr;
+    align-items: start;
+  }
+
+  .movie-details__poster {
+    margin: 0;
+  }
+}
