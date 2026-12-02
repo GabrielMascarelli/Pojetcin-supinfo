@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Découvrez les films à l'affiche de votre cinéma de village." />
+    <title>Accueil – Ciné Village</title>
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Aller au contenu principal</a>
+
+    <header class="site-header">
+      <a class="logo" href="/index.html"><span aria-hidden="true">🎬</span> Ciné Village</a>
+      <nav aria-label="Navigation principale">
+        <ul class="nav-list">
+          <li><a href="/index.html" aria-current="page">Accueil</a></li>
+          <li><a href="/search.html">Rechercher</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main" class="container">
+      <h1>Films à l'affiche</h1>
+      <ul id="movie-list" class="movie-grid"></ul>
+      <p id="status" class="status" role="status"></p>
+      <button id="load-more" class="button" type="button">Charger plus de films</button>
+    </main>
+
+    <footer class="site-footer">
+      <p>Données fournies par l'API OMDb</p>
+    </footer>
+
+    <script type="module" src="/src/pages/home.js"></script>
+  </body>
+</html>
