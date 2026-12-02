@@ -26,7 +26,7 @@ function createRatings(ratings) {
 
 /** Affiche toutes les informations du film dans la page. */
 function renderMovie(movie) {
-  document.title = `${movie.Title} – Ciné Village`;
+  document.title = `${movie.Title} – JNR-CINEMA`;
   title.textContent = movie.Title;
 
   const info = createElement('div', 'movie-details__info');
