@@ -292,3 +292,64 @@ h1 {
     max-width: 600px;
   }
 }
+
+/* ===== Page détail d'un film ===== */
+.back-link {
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+
+.movie-details {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.movie-details__poster {
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.movie-details__facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.5rem 1rem;
+  margin: 0;
+}
+
+.movie-details__facts dt {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.movie-details__facts dd {
+  margin: 0;
+}
+
+.movie-details h2 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+.movie-details__plot {
+  margin: 0;
+}
+
+.movie-details__ratings {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .movie-details {
+    grid-template-columns: 300px 1fr;
+    align-items: start;
+  }
+
+  .movie-details__poster {
+    margin: 0;
+  }
+}
